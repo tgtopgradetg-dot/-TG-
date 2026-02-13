@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TOP GRADE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+:root{
+ --c1:#32ff7e;
+ --c2:#00ffcc;
+ --dark1:#020617;
+ --dark2:#000814;
+ --glass:rgba(255,255,255,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+html{scroll-behavior:smooth}
+body{
+ background:radial-gradient(circle at top,var(--dark1),var(--dark2));
+ color:#fff;overflow-x:hidden;
+}
+
+/* نجوم */
+#stars{
+ position:fixed;inset:0;z-index:-1;
+ background-image:radial-gradient(circle,rgba(50,255,126,.8) 1px,transparent 1px);
+ background-size:120px 120px;
+ animation:stars 120s linear infinite;
+ opacity:.25;
+}
+@keyframes stars{
+ from{transform:translateY(0)}
+ to{transform:translateY(-2000px)}
+}
+
+/* الهيدر */
+header{
+ position:fixed;top:0;right:0;left:0;height:80px;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 8%;background:rgba(0,0,0,.6);
+ backdrop-filter:blur(10px);z-index:999;
+}
+.logo{
+ font-size:32px;font-weight:900;
+ color:var(--c1);
+ text-shadow:0 0 15px var(--c1);
+}
+nav a{
+ color:#fff;text-decoration:none;margin:0 15px;font-weight:700;
+ position:relative;
+}
+nav a:after{
+ content:'';position:absolute;bottom:-6px;right:0;height:2px;width:0;
+ background:var(--c1);transition:.3s;
+}
+nav a:hover:after{width:100%}
+.cart{
+ position:relative;cursor:pointer;font-size:22px;color:var(--c1);
+}
+.cart-count{
+ position:absolute;top:-8px;left:-10px;
+ background:red;width:20px;height:20px;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+ font-size:12px;font-weight:bold;
+}
+
+/* سكاشن */
+section{padding:140px 8%}
+.hero{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ text-align:center;
+}
+.hero h1{
+ font-size:64px;line-height:1.2;margin-bottom:25px;
+}
+.hero .highlight{
+ color:var(--c1);
+ text-shadow:0 0 20px var(--c1);
+ display:block;margin-top:10px;
+}
+.hero button{
+ padding:18px 40px;border:none;border-radius:40px;
+ background:linear-gradient(90deg,var(--c1),var(--c2));
+ font-weight:900;cursor:pointer;
+ box-shadow:0 0 30px rgba(50,255,126,.6);
+}
+
+/* الخدمات */
+#services h2{text-align:center;font-size:48px;margin-bottom:60px}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:30px;
+}
+.card{
+ background:var(--glass);padding:30px;border-radius:25px;
+ position:relative;transition:.4s;
+}
+.card:hover{transform:translateY(-10px) scale(1.03)}
+.card h3{margin-bottom:10px}
+.badge{
+ position:absolute;top:15px;left:15px;
+ font-size:12px;color:var(--c1);
+}
+.info{
+ position:absolute;top:15px;right:15px;
+ width:30px;height:30px;border-radius:50%;
+ border:2px solid var(--c1);display:flex;
+ align-items:center;justify-content:center;
+ cursor:pointer;color:var(--c1);font-weight:bold;
+}
+.options{
+ max-height:0;overflow:hidden;transition:.5s;
+}
+.options.show{max-height:200px;margin-top:15px}
+.options button{
+ width:100%;margin-top:10px;padding:12px;
+ border:none;border-radius:20px;font-weight:900;cursor:pointer;
+}
+.order{background:var(--c1);color:#000}
+.add{background:#111;color:var(--c1);border:2px solid var(--c1)}
+
+/* السلة */
+#cartSection h2{text-align:center;margin-bottom:40px}
+.cart-box{
+ background:var(--glass);padding:30px;border-radius:25px;
+}
+.cart-item{margin-bottom:10px}
+
+/* تأكيد */
+#contact .box{
+ background:var(--glass);padding:40px;border-radius:25px;
+ max-width:700px;margin:auto;
+}
+#contact input,#contact textarea{
+ width:100%;padding:15px;margin:10px 0;border-radius:15px;border:none;
+}
+.send{
+ background:linear-gradient(90deg,var(--c1),var(--c2));
+ font-weight:900;border:none;padding:15px;width:100%;
+}
+.delay{
+ margin-top:20px;background:#25D366;color:#000;
+ font-weight:900;padding:15px;width:100%;border:none;
+}
+
+/* تابعنا */
+footer{
+ padding:60px 8%;text-align:center;
+}
+.social a{
+ margin:0 15px;color:#fff;font-size:26px;
+ transition:.3s;
+}
+.social a:hover{color:var(--c1);transform:scale(1.2)}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<header>
+<div class="logo">TOP GRADE</div>
+<nav>
+<a href="#services">الخدمات</a>
+<a href="#contact">التواصل</a>
+</nav>
+<div class="cart" onclick="go('cartSection')">
+<i class="fa-solid fa-cart-shopping"></i>
+<div class="cart-count" id="cartCount">0</div>
+</div>
+</header>
+
+<section class="hero">
+<div>
+<h1>
+نرفع مشروعك
+<span class="highlight">لأقصى مستوى</span>
+</h1>
+<button onclick="go('services')">شوف خدماتنا</button>
+</div>
+</section>
+
+<section id="services">
+<h2>خدماتنا</h2>
+<div class="cards">
+
+<div class="card">
+<div class="badge">الأعلى طلباً</div>
+<div class="info" onclick="toggle(this)">i</div>
+<h3>تصميم مواقع</h3>
+<div class="options">
+<button class="order" onclick="orderNow('تصميم مواقع')">اطلب الآن</button>
+<button class="add" onclick="addToCart('تصميم مواقع',event)">أضف إلى السلة</button>
+</div>
+</div>
+
+<div class="card">
+<div class="info" onclick="toggle(this)">i</div>
+<h3>تسويق رقمي</h3>
+<div class="options">
+<button class="order" onclick="orderNow('تسويق رقمي')">اطلب الآن</button>
+<button class="add" onclick="addToCart('تسويق رقمي',event)">أضف إلى السلة</button>
+</div>
+</div>
+
+<div class="card">
+<div class="info" onclick="toggle(this)">i</div>
+<h3>بيع قصص وكتب</h3>
+<div class="options">
+<button class="order" onclick="orderNow('بيع قصص وكتب')">اطلب الآن</button>
+<button class="add" onclick="addToCart('بيع قصص وكتب',event)">أضف إلى السلة</button>
+</div>
+</div>
+
+<div class="card">
+<div class="info" onclick="toggle(this)">i</div>
+<h3>أدوات ذكاء اصطناعي</h3>
+<div class="options">
+<button class="order" onclick="orderNow('أدوات ذكاء اصطناعي')">اطلب الآن</button>
+<button class="add" onclick="addToCart('أدوات ذكاء اصطناعي',event)">أضف إلى السلة</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="cartSection">
+<h2>السلة</h2>
+<div class="cart-box" id="cartItems">السلة فارغة</div>
+</section>
+
+<section id="contact">
+<div class="box">
+<h2>تأكيد الطلب</h2>
+<input id="name" placeholder="الاسم">
+<input id="email" placeholder="البريد">
+<textarea id="details" placeholder="تفاصيل الطلب"></textarea>
+<button class="send" onclick="sendOrder()">إرسال الطلب</button>
+<button class="delay" onclick="delayMsg()">إذا واجهت تأخر في الرد يمكنك الإرسال هنا</button>
+</div>
+</section>
+
+<footer>
+<h3>تابعنا على</h3>
+<div class="social">
+<a href="https://www.youtube.com/@TOP_GRADE_SHOP" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+<a href="https://tiktok.com/@top_grade_shop" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+<a href="https://www.instagram.com/top.grade.shop" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+</div>
+</footer>
+
+<script>
+let cart=[]
+
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'})
+}
+
+function toggle(el){
+el.parentElement.querySelector('.options').classList.toggle('show')
+}
+
+function addToCart(service,e){
+cart.push(service)
+document.getElementById('cartCount').innerText=cart.length
+renderCart()
+
+let star=document.createElement("div")
+star.innerHTML="⭐"
+star.style.position="fixed"
+star.style.left=e.clientX+"px"
+star.style.top=e.clientY+"px"
+star.style.transition="1s"
+document.body.appendChild(star)
+setTimeout(()=>{star.style.left="95%";star.style.top="20px"},10)
+setTimeout(()=>star.remove(),1000)
+}
+
+function renderCart(){
+let box=document.getElementById('cartItems')
+box.innerHTML=""
+if(cart.length===0){box.innerHTML="السلة فارغة";return;}
+cart.forEach(item=>{
+box.innerHTML+=`<div class='cart-item'>${item}</div>`
+})
+}
+
+function orderNow(service){
+go('contact')
+document.getElementById('details').value="الخدمة: "+service
+}
+
+function sendOrder(){
+let text=`الاسم: ${name.value}%0Aالبريد: ${email.value}%0A${details.value}`
+window.open(`https://wa.me/201145914852?text=${text}`)
+}
+
+function delayMsg(){
+window.open("https://wa.me/201556242150?text=مرحبا، لقد واجهت تأخر في الرد بخصوص طلب من TOP GRADE")
+}
+</script>
+
+</body>
+  </html>
